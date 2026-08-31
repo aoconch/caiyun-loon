@@ -1,6 +1,6 @@
 # 彩云天气 Loon 净化插件
 
-去广告 + VIP 解锁，由 `caiyun.dylib` 转换。
+去广告 + SVIP 解锁。
 
 ## 安装
 
@@ -8,33 +8,37 @@
 https://raw.githubusercontent.com/aoconch/caiyun-loon/main/caiyun_vip.plugin
 ```
 
-## 功能
+## v3 SVIP 策略（`caiyun_svip.js`）
 
-### 去广告（`caiyun_ads.js`）
+无法伪造 ES256 签名，采用**双 JWT 分流**：
 
-| dylib Hook | 网络层对应 |
-|---|---|
-| `CYADLaunchViewController.setAdArray:` | `wrapper/api activity` 清空推广 |
-| `CYAdvertCardView.showFeedView:ad:` | `operation/feeds` 过滤信息流广告 |
+| 域名 | JWT 处理 | 原因 |
+|------|---------|------|
+| `starplucker.cyapi.cn` | 保持原始 token | 服务端严格验签，篡改会 401 |
+| `biz.cyapi.cn` | 保持原始 token | 同上 |
+| `wrapper.cyapi.cn` | `user_type` → 2 | 不严格验签，可解锁部分功能 |
+| `api.caiyunapp.com` | `user_type` → 2 | 同上 |
 
-额外屏蔽：
-- 启动推广、弹窗、消息中心营销
-- 发现页 banners/features/campaigns
-- `ad.cyapi.cn` / `abyss.cyapi.cn` / 友盟上报域名 REJECT
+同时改写响应体中的会员字段（`user_detail`、`membership/*` 等）。
 
-### VIP 解锁（`caiyun_vip.js`）
-
-拦截 `biz.cyapi.cn` 用户接口改写会员状态（仅对旧版或本地校验有效）。
-
-**不修改 JWT 请求头**，避免 7.62.x 出现 401。
+原始 JWT 缓存在 Loon `$persistentStore`，首次请求自动保存。
 
 ## 使用
 
-1. 开启 MITM，信任 CA 证书
-2. 添加插件并启用
-3. 重启彩云天气
+1. 开启 MITM，信任证书
+2. 更新插件后**完全退出并重启**彩云天气
+3. 若无效：退出登录 → 重新登录 → 再试
 
-## 说明
+## 文件
 
-- 7.62.x 服务端 JWT 验签，VIP 解锁可能无效，**去广告通常有效**
-- VIP 建议降级 ≤ 7.20.2 或使用 IPA 注入方案
+| 文件 | 作用 |
+|------|------|
+| `caiyun_svip.js` | SVIP 双 JWT + 响应改写 |
+| `caiyun_ads.js` | 去广告 |
+| `caiyun_vip.js` | 旧版（已被 svip 替代） |
+
+## 限制
+
+- `starplucker` 上的服务端权限校验**无法绕过**
+- 7.62.x 部分 SVIP 功能可能仍不可用
+- 完整解锁建议：IPA 注入 `caiyun.dylib` 或降级 ≤ 7.20.2

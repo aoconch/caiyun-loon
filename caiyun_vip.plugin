@@ -1,9 +1,9 @@
 #!name=彩云天气净化
-#!desc=去广告 + VIP解锁（适配7.62.x）
+#!desc=去广告 + SVIP解锁 v3（双JWT策略）
 #!author=aoconch
 #!homepage=https://github.com/aoconch/caiyun-loon
 #!icon=https://cdn-w.caiyunapp.com/p/app/icon/caiyun.png
-#!tag=彩云天气,去广告,VIP
+#!tag=彩云天气,去广告,SVIP
 #!loon_version=3.2.0
 
 [General]
@@ -22,11 +22,13 @@ DOMAIN,gather.colorfulclouds.net,REJECT
 [Host]
 
 [Script]
+http-request ^https?:\/\/(biz|starplucker|wrapper)\.cyapi\.cn script-path=https://raw.githubusercontent.com/aoconch/caiyun-loon/main/caiyun_svip.js,requires-body=false,timeout=10,tag=彩云SVIP-JWT分流
+http-request ^https?:\/\/api\.caiyunapp\.com script-path=https://raw.githubusercontent.com/aoconch/caiyun-loon/main/caiyun_svip.js,requires-body=false,timeout=10,tag=彩云SVIP-JWT分流-api
+http-response ^https?:\/\/(biz|starplucker)\.cyapi\.cn script-path=https://raw.githubusercontent.com/aoconch/caiyun-loon/main/caiyun_svip.js,requires-body=true,timeout=10,tag=彩云SVIP-响应
 http-response ^https?:\/\/(wrapper\.cyapi\.cn|api\.caiyunapp\.com)\/v\d\/activity script-path=https://raw.githubusercontent.com/aoconch/caiyun-loon/main/caiyun_ads.js,requires-body=true,timeout=10,tag=彩云去广告-activity
 http-response ^https?:\/\/starplucker\.cyapi\.cn\/v\d\/operation\/(homefeatures|feeds|banners|features) script-path=https://raw.githubusercontent.com/aoconch/caiyun-loon/main/caiyun_ads.js,requires-body=true,timeout=10,tag=彩云去广告-operation
 http-response ^https?:\/\/starplucker\.cyapi\.cn\/v\d\/(notification\/message_center|config\/cypage|campaigns) script-path=https://raw.githubusercontent.com/aoconch/caiyun-loon/main/caiyun_ads.js,requires-body=true,timeout=10,tag=彩云去广告-弹窗
 http-response ^https?:\/\/biz\.cyapi\.cn\/(p\/v1\/(entries|trial_card)|v\d\/product) script-path=https://raw.githubusercontent.com/aoconch/caiyun-loon/main/caiyun_ads.js,requires-body=true,timeout=10,tag=彩云去广告-biz
-http-response ^https?:\/\/biz\.cyapi\.cn\/(api\/v\d\/user_detail|v\d\/user) script-path=https://raw.githubusercontent.com/aoconch/caiyun-loon/main/caiyun_vip.js,requires-body=true,timeout=10,tag=彩云VIP
 
 [Mitm]
 hostname = biz.cyapi.cn, starplucker.cyapi.cn, wrapper.cyapi.cn, ad.cyapi.cn, api.caiyunapp.com
