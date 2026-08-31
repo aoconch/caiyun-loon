@@ -1,9 +1,10 @@
 #!name=彩云天气 VIP解锁
-#!desc=解锁 VIP/SVIP 会员，由 caiyun.dylib 转换
-#!author=extracted
-#!homepage=
+#!desc=解锁 VIP/SVIP，适配 7.62.x（JWT + Base64）
+#!author=aoconch
+#!homepage=https://github.com/aoconch/caiyun-loon
 #!icon=https://cdn-w.caiyunapp.com/p/app/icon/caiyun.png
 #!tag=彩云天气,VIP
+#!loon_version=3.2.0
 
 [General]
 bypass-tun =
@@ -18,8 +19,9 @@ dns-server =
 [Host]
 
 [Script]
-http-response ^https?:\/\/biz\.cyapi\.cn\/v\d\/user script-path=https://raw.githubusercontent.com/aoconch/caiyun-loon/main/caiyun_vip.js,requires-body=true,timeout=10,tag=彩云VIP-user
-http-response ^https?:\/\/biz\.cyapi\.cn\/api\/v\d\/user_detail script-path=https://raw.githubusercontent.com/aoconch/caiyun-loon/main/caiyun_vip.js,requires-body=true,timeout=10,tag=彩云VIP-user_detail
+http-request ^https?:\/\/(biz|starplucker|wrapper)\.cyapi\.cn script-path=https://raw.githubusercontent.com/aoconch/caiyun-loon/main/caiyun_vip.js,requires-body=false,timeout=10,tag=彩云VIP-JWT请求
+http-response ^https?:\/\/biz\.cyapi\.cn script-path=https://raw.githubusercontent.com/aoconch/caiyun-loon/main/caiyun_vip.js,requires-body=true,timeout=10,tag=彩云VIP-biz
+http-response ^https?:\/\/starplucker\.cyapi\.cn\/v3\/(config|subscribe) script-path=https://raw.githubusercontent.com/aoconch/caiyun-loon/main/caiyun_vip.js,requires-body=true,timeout=10,tag=彩云VIP-star
 
 [Mitm]
-hostname = biz.cyapi.cn
+hostname = biz.cyapi.cn, starplucker.cyapi.cn, wrapper.cyapi.cn
