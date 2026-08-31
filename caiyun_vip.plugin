@@ -1,0 +1,25 @@
+#!name=彩云天气 VIP解锁
+#!desc=解锁 VIP/SVIP 会员，由 caiyun.dylib 转换
+#!author=extracted
+#!homepage=
+#!icon=https://cdn-w.caiyunapp.com/p/app/icon/caiyun.png
+#!tag=彩云天气,VIP
+
+[General]
+bypass-tun =
+skip-proxy =
+real-ip =
+dns-server =
+
+[Rule]
+
+[Rewrite]
+
+[Host]
+
+[Script]
+http-response ^https?:\/\/biz\.cyapi\.cn\/v\d\/user script-path=https://raw.githubusercontent.com/aoconch/caiyun-loon/main/caiyun_vip.js,requires-body=true,timeout=10,tag=彩云VIP-user
+http-response ^https?:\/\/biz\.cyapi\.cn\/api\/v\d\/user_detail script-path=https://raw.githubusercontent.com/aoconch/caiyun-loon/main/caiyun_vip.js,requires-body=true,timeout=10,tag=彩云VIP-user_detail
+
+[Mitm]
+hostname = biz.cyapi.cn
